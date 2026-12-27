@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F5FB">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="25dp"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Manage Parking Slots"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#173B68"
+            android:layout_marginBottom="25dp"/>
+
+        <EditText
+            android:id="@+id/etSlotID"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Enter Slot ID"
+            android:inputType="text"
+            android:padding="12dp"/>
+
+        <EditText
+            android:id="@+id/etSlotStatus"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Enter Slot Status (Available / Booked)"
+            android:inputType="text"
+            android:padding="12dp"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/btnAddSlot"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Add Slot"
+            android:layout_marginTop="20dp"/>
+
+        <Button
+            android:id="@+id/btnUpdateSlot"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Update Slot"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/btnDeleteSlot"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Delete Slot"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/btnViewSlots"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="View All Slots"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Back"
+            android:layout_marginTop="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

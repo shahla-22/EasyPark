@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F5FB">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="25dp"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Parking Reports"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:textColor="#173B68"
+            android:layout_marginBottom="30dp"/>
+
+        <TextView
+            android:id="@+id/tvTotalSlots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Parking Slots: 0"
+            android:textSize="18sp"
+            android:padding="15dp"
+            android:background="#FFFFFF"/>
+
+        <TextView
+            android:id="@+id/tvAvailableSlots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Available Slots: 0"
+            android:textSize="18sp"
+            android:padding="15dp"
+            android:layout_marginTop="15dp"
+            android:background="#FFFFFF"/>
+
+        <TextView
+            android:id="@+id/tvBookedSlots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Booked Slots: 0"
+            android:textSize="18sp"
+            android:padding="15dp"
+            android:layout_marginTop="15dp"
+            android:background="#FFFFFF"/>
+
+        <TextView
+            android:id="@+id/tvTotalTransactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Transactions: 0"
+            android:textSize="18sp"
+            android:padding="15dp"
+            android:layout_marginTop="15dp"
+            android:background="#FFFFFF"/>
+
+        <Button
+            android:id="@+id/btnRefreshReports"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Refresh Reports"
+            android:layout_marginTop="25dp"/>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Back"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>
