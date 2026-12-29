@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="20dp"
+    android:background="#F1F5FB">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to EasyPark"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        android:textColor="#174B83"
+        android:layout_marginTop="15dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Available Parking Slots"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#174B83"
+        android:layout_marginTop="20dp"/>
+
+    <ListView
+        android:id="@+id/lvAvailableSlots"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:divider="#D5DFEB"
+        android:dividerHeight="1dp"/>
+
+    <EditText
+        android:id="@+id/etBookingDate"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Booking Date (YYYY-MM-DD)"
+        android:inputType="date"
+        android:singleLine="true"
+        android:padding="10dp"/>
+
+    <EditText
+        android:id="@+id/etNumberOfDays"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Number of Days"
+        android:inputType="number"
+        android:singleLine="true"
+        android:padding="10dp"/>
+
+    <TextView
+        android:id="@+id/tvTotalAmount"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:text="Total Amount: 0.00 OMR"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#174B83"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"/>
+
+    <Button
+        android:id="@+id/btnBookSlot"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Book Selected Slot"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#1765B3"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Logout"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>

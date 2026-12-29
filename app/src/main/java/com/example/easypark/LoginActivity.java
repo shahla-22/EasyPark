@@ -37,6 +37,19 @@ public class LoginActivity extends AppCompatActivity {
                         "Please enter email and password",
                         Toast.LENGTH_SHORT).show();
 
+            } else if (UserStorage.isAdminLogin(email, password)) {
+
+                Toast.makeText(this,
+                        "Admin login successful!",
+                        Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(
+                        LoginActivity.this,
+                        AdminDashboardActivity.class);
+
+                startActivity(intent);
+                finish();
+
             } else if (UserStorage.checkUser(this, email, password)) {
 
                 Toast.makeText(this,
@@ -45,21 +58,12 @@ public class LoginActivity extends AppCompatActivity {
 
                 Intent intent = new Intent(
                         LoginActivity.this,
-                        AdminDashboardActivity.class);
+                        UserDashboardActivity.class);
 
-                try {
-                    startActivity(intent);
+                intent.putExtra("userEmail", email);
 
-                    Toast.makeText(this,
-                            "Dashboard Started",
-                            Toast.LENGTH_SHORT).show();
-
-                } catch (Exception e) {
-
-                    Toast.makeText(this,
-                            e.getMessage(),
-                            Toast.LENGTH_LONG).show();
-                }
+                startActivity(intent);
+                finish();
 
             } else {
 

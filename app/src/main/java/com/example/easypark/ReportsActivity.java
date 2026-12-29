@@ -1,13 +1,9 @@
 package com.example.easypark;
-
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-
 import android.content.SharedPreferences;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 

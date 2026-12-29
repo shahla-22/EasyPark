@@ -10,6 +10,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONObject;
+
 public class RegisterActivity extends AppCompatActivity {
 
     EditText etFullName, etRegisterEmail;
@@ -34,7 +36,8 @@ public class RegisterActivity extends AppCompatActivity {
             String name = etFullName.getText().toString().trim();
             String email = etRegisterEmail.getText().toString().trim();
             String password = etRegisterPassword.getText().toString();
-            String confirmPassword = etConfirmPassword.getText().toString();
+            String confirmPassword =
+                    etConfirmPassword.getText().toString();
 
             if (name.isEmpty() || email.isEmpty()
                     || password.isEmpty() || confirmPassword.isEmpty()) {
@@ -53,22 +56,97 @@ public class RegisterActivity extends AppCompatActivity {
                 Toast.makeText(this, "Passwords do not match",
                         Toast.LENGTH_SHORT).show();
 
-            } else {
+            } else if (UserStorage.isEmailRegistered(this, email)) {
 
-                UserStorage.saveUser(this, name, email, password);
-
-                Toast.makeText(this,
-                        "Registration successful!",
+                Toast.makeText(this, "Email already registered",
                         Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(
-                        RegisterActivity.this, LoginActivity.class);
+            } else {
 
-                startActivity(intent);
-                finish();
+                registerInSupabase(name, email, password);
             }
         });
 
         tvBackToLogin.setOnClickListener(v -> finish());
+    }
+
+    private void registerInSupabase(
+            String name, String email, String password) {
+
+        btnRegister.setEnabled(false);
+
+        try {
+            JSONObject data = new JSONObject();
+
+            data.put("name", name);
+            data.put("email", email);
+            data.put("password",
+                    UserStorage.hashPassword(password));
+
+            SupabaseHelper.post(
+                    "users",
+                    data,
+                    new SupabaseHelper.SupabaseCallback() {
+
+                        @Override
+                        public void onSuccess(String response) {
+
+                            boolean saved = UserStorage.registerUser(
+                                    RegisterActivity.this,
+                                    name,
+                                    email,
+                                    password
+                            );
+
+                            btnRegister.setEnabled(true);
+
+                            if (saved) {
+                                Toast.makeText(
+                                        RegisterActivity.this,
+                                        "Registration successful!",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                                Intent intent = new Intent(
+                                        RegisterActivity.this,
+                                        LoginActivity.class
+                                );
+
+                                startActivity(intent);
+                                finish();
+
+                            } else {
+                                Toast.makeText(
+                                        RegisterActivity.this,
+                                        "Account saved in database, but local saving failed.",
+                                        Toast.LENGTH_LONG
+                                ).show();
+                            }
+                        }
+
+                        @Override
+                        public void onError(String error) {
+
+                            btnRegister.setEnabled(true);
+
+                            Toast.makeText(
+                                    RegisterActivity.this,
+                                    "Registration failed: " + error,
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    }
+            );
+
+        } catch (Exception e) {
+
+            btnRegister.setEnabled(true);
+
+            Toast.makeText(
+                    this,
+                    "Registration error: " + e.getMessage(),
+                    Toast.LENGTH_LONG
+            ).show();
+        }
     }
 }
