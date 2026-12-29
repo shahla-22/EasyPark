@@ -1,10 +1,7 @@
-
 package com.example.easypark;
-
 import android.os.Bundle;
 import android.content.Intent;
 import android.widget.Button;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 public class AdminDashboardActivity extends AppCompatActivity {

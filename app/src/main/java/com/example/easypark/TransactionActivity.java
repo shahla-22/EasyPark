@@ -161,6 +161,10 @@ public class TransactionActivity extends AppCompatActivity {
                 Double.parseDouble(
                         etTransactionAmount.getText().toString().trim()));
 
+        transaction.put("number_of_days",
+                Integer.parseInt(
+                        etNumberOfDays.getText().toString().trim()));
+
         return transaction;
     }
 
@@ -377,6 +381,9 @@ public class TransactionActivity extends AppCompatActivity {
                                         .append("\nDate: ")
                                         .append(transaction.optString(
                                                 "transaction_date"))
+                                        .append("\nNumber of Days: ")
+                                        .append(transaction.optString(
+                                                "number_of_days"))
                                         .append("\nAmount: ")
                                         .append(transaction.optString(
                                                 "transaction_amount"))

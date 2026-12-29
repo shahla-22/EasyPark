@@ -1,15 +1,12 @@
 
 package com.example.easypark;
-
 import android.os.Bundle;
 import android.net.Uri;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 import android.app.AlertDialog;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
